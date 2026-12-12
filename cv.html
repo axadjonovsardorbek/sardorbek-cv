@@ -201,8 +201,8 @@
   ul.b li {
     position: relative;
     padding-left: 11px;
-    font-size: 8.7pt;
-    line-height: 1.27;
+    font-size: 8.3pt;
+    line-height: 1.25;
     margin-bottom: 1px;
   }
   ul.b li::before {
@@ -310,9 +310,9 @@
           </div>
           <ul class="b">
             <li>Lead the project team for two Furasentr products — 5 people across frontend, backend, mobile, QA, and PM; task breakdown, code review, and release coordination on a Knative serverless, event-driven stack.</li>
-            <li><strong>Furasentr Autopark</strong> (multi-tenant fleet SaaS): built the backend for four role-based app surfaces — per-company scoping enforced on every fleet call, trip / vehicle assignment, multi-device sessions, analytics, Yandex geocoder. Telemetry keeps per-trip state in cache and rejects out-of-order points; a fix within ~50 m folds into a stop cluster and never reaches the database, and the first point past it flushes one row with its dwell time — an hour parked writes <b class="metric">1</b> row, not ~180. Access checks cache the allow for 30 s and never the block, and blocking an owner cascades invalidation through every company and member.</li>
+            <li><strong>Furasentr Autopark</strong> (multi-tenant fleet SaaS): built the backend for four role-based app surfaces — per-company scoping enforced on every fleet call, trip / vehicle assignment, multi-device sessions, analytics, Yandex geocoder. Telemetry keeps per-trip state in cache and rejects out-of-order points; a fix within ~50 m folds into a stop cluster and never reaches the database, and the first point past it flushes one row with its dwell time — an hour parked writes <b class="metric">1</b> row, not ~180.</li>
             <li><strong>Furasentr</strong> (truck-parts e-commerce, <b class="metric">11</b> Go services): built the ordering service — native Go PDF invoicing, Click and Payme over JSON-RPC, WebP / CDN images, Firebase fan-out — plus BuckyDrop purchase orders, Measoft delivery, and an OX ERP sync. Two-step AI image search over pgvector: Gemini crops every part, only the tapped crop is embedded and searched, and a miss widens the filter brand + model → brand → catalogue-wide. Catalog reads sit behind a 30 s cache fronted by <em>singleflight</em>, so a burst of identical requests becomes one query.</li>
-            <li><strong>CentralTour</strong> (flight &amp; hotel platform): owned the markup / commission engine — rules matched across <b class="metric">7</b> dimensions (platform, geography, aggregator, service, hotel, agency, agent profile), one winner per level by specificity; platform layers apply in parallel on a single net base while partner layers cascade (agency, then self), so no other agent's markup can leak in. Non-UZS fares priced in provider currency with FX frozen at quote, and every quote snapshotted so payment charges what was shown. Integrated GoGlobal, TBO, and Dida; built the admin-panel backend solo, with agency / platform scope filters on every query.</li>
+            <li><strong>CentralTour</strong> (flight &amp; hotel platform): owned the markup / commission engine — rules matched across <b class="metric">7</b> dimensions (platform, geography, aggregator, service, hotel, agency, agent profile), one winner per level by specificity; platform layers apply in parallel on a single net base while partner layers cascade (agency, then self), so no other agent's markup can leak in. FX frozen at quote and every quote snapshotted, so payment charges what was shown. Integrated GoGlobal, TBO, and Dida; built the admin-panel backend solo, with agency / platform scope filters on every query.</li>
             <li>Optimised Redis caching and parallelised independent queries in CRUD handlers that previously ran sequentially, across Furasentr and Autopark; load-tested with k6 to <b class="metric">700</b> and <b class="metric">500 RPS</b> on the Knative deployment, <b class="metric">90%+</b> test coverage on booking / payment paths, run in GitLab CI.</li>
           </ul>
         </div>
@@ -338,6 +338,18 @@
           </div>
           <ul class="b">
             <li>Backend for the Vector-Taxi platform across user, admin, and business panels — RESTful APIs with Swagger, Casbin RBAC, and large PostgreSQL and MongoDB datasets.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="hd">
+            <span class="org">eAvtodrom <span class="role">— Own product · eavtodrom.uz</span></span>
+            <span class="date">Founder · sole developer</span>
+          </div>
+          <ul class="b">
+            <li>Prep platform for Uzbekistan's driving exam on web, Android, and iOS, built and shipped solo: a 3D practical-exam simulator (B / C / D; exam, training, and per-exercise modes on the official penalty table) plus a theory test bank of <b class="metric">1,110</b> questions in three languages.</li>
+            <li>Go + PostgreSQL backend: Google / Telegram sign-in, daily play limits, inPAY shop; live 1-on-1 theory-test duels with matchmaking; licence numbers with a Luhn check digit; a B2B driving-school cabinet with promo codes, revenue share, and payouts.</li>
+            <li>Open-city mode (OpenStreetMap Tashkent): every wallet change is a ledger row; camera fines, taxi fares, and daily tasks are derived on the server, so the client cannot claim them.</li>
           </ul>
         </div>
       </section>
