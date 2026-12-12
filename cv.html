@@ -264,7 +264,7 @@
 
   <p class="summary">
     Backend developer with 2+ years of Go in production, building microservices and event-driven
-    serverless systems for travel, e-commerce, and fleet-management platforms. At UDEVS I lead a
+    serverless systems for travel, e-commerce, and fleet-management platforms. At UDEVS I led a
     5-person cross-functional team delivering two Furasentr products, with 90%+ test coverage on
     booking and payment paths and k6 load tests at 500–700 RPS on the Knative deployment.
   </p>
@@ -279,7 +279,8 @@
           <div class="grp"><span class="k">Services</span><span class="v">REST, gRPC, Gin, chi, Knative Eventing / CloudEvents</span></div>
           <div class="grp"><span class="k">Auth</span><span class="v">JWT, OTP, Casbin (RBAC)</span></div>
           <div class="grp"><span class="k">Storage</span><span class="v">MinIO, S3, CDN</span></div>
-          <div class="grp"><span class="k">Infra</span><span class="v">Knative / FaaS, Docker, GitLab CI, goose, k6, Grafana</span></div>
+          <div class="grp"><span class="k">Infra</span><span class="v">Knative / FaaS, Kubernetes, Docker, GitLab CI, goose, k6, Grafana</span></div>
+          <div class="grp"><span class="k">AI</span><span class="v">Claude Code (agentic development), Gemini vision, embeddings, pgvector search</span></div>
           <div class="grp"><span class="k">Integrations</span><span class="v">Click, Payme, Firebase FCM, Telegram, Google Gemini, Yandex Maps</span></div>
           <div class="grp"><span class="k">Architecture</span><span class="v">Microservices, event-driven, serverless, monolithic</span></div>
         </div>
@@ -305,15 +306,27 @@
 
         <div class="item">
           <div class="hd">
-            <span class="org">UDEVS <span class="role">— Backend Developer · Team Lead</span></span>
-            <span class="date">Feb 2026 – Present</span>
+            <span class="org">eAvtodrom <span class="role">— Founder · sole developer</span></span>
+            <span class="date">Oct 2026 – Present</span>
           </div>
           <ul class="b">
-            <li>Lead the project team for two Furasentr products — 5 people across frontend, backend, mobile, QA, and PM; task breakdown, code review, and release coordination on a Knative serverless, event-driven stack.</li>
+            <li>Driving-exam prep platform (eavtodrom.uz, web / Android / iOS), launched Nov 2026: <b class="metric">6,000+</b> players, <b class="metric">3,600+</b> sign-ups, <b class="metric">2,000+</b> Play downloads, <b class="metric">18,000+</b> drives in the first weeks. A 3D practical-exam simulator (A / B / C / D; exam, training, and per-exercise modes on the official penalty table) plus a theory test bank of <b class="metric">1,110</b> questions in three languages.</li>
+            <li>Go + PostgreSQL backend: Google / Telegram sign-in, daily play limits, inPAY shop; live 1-on-1 theory-test duels with matchmaking; licence numbers with a Luhn check digit; a B2B driving-school cabinet with promo codes, revenue share, and payouts.</li>
+            <li>Open-city mode (OpenStreetMap Tashkent): every wallet change is a ledger row; camera fines, taxi fares, and daily tasks are derived on the server, so the client cannot claim them.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="hd">
+            <span class="org">UDEVS <span class="role">— Backend Developer · Team Lead</span></span>
+            <span class="date">Feb 2026 – Sep 2026</span>
+          </div>
+          <ul class="b">
+            <li>Led a 5-person team (frontend, backend, mobile, QA, PM) on two Furasentr products — task breakdown, code review, and releases on a Knative event-driven stack.</li>
             <li><strong>Furasentr Autopark</strong> (multi-tenant fleet SaaS): built the backend for four role-based app surfaces — per-company scoping enforced on every fleet call, trip / vehicle assignment, multi-device sessions, analytics, Yandex geocoder. Telemetry keeps per-trip state in cache and rejects out-of-order points; a fix within ~50 m folds into a stop cluster and never reaches the database, and the first point past it flushes one row with its dwell time — an hour parked writes <b class="metric">1</b> row, not ~180.</li>
-            <li><strong>Furasentr</strong> (truck-parts e-commerce, <b class="metric">11</b> Go services): built the ordering service — native Go PDF invoicing, Click and Payme over JSON-RPC, WebP / CDN images, Firebase fan-out — plus BuckyDrop purchase orders, Measoft delivery, and an OX ERP sync. Two-step AI image search over pgvector: Gemini crops every part, only the tapped crop is embedded and searched, and a miss widens the filter brand + model → brand → catalogue-wide. Catalog reads sit behind a 30 s cache fronted by <em>singleflight</em>, so a burst of identical requests becomes one query.</li>
-            <li><strong>CentralTour</strong> (flight &amp; hotel platform): owned the markup / commission engine — rules matched across <b class="metric">7</b> dimensions (platform, geography, aggregator, service, hotel, agency, agent profile), one winner per level by specificity; platform layers apply in parallel on a single net base while partner layers cascade (agency, then self), so no other agent's markup can leak in. FX frozen at quote and every quote snapshotted, so payment charges what was shown. Integrated GoGlobal, TBO, and Dida; built the admin-panel backend solo, with agency / platform scope filters on every query.</li>
-            <li>Optimised Redis caching and parallelised independent queries in CRUD handlers that previously ran sequentially, across Furasentr and Autopark; load-tested with k6 to <b class="metric">700</b> and <b class="metric">500 RPS</b> on the Knative deployment, <b class="metric">90%+</b> test coverage on booking / payment paths, run in GitLab CI.</li>
+            <li><strong>Furasentr</strong> (truck-parts e-commerce, <b class="metric">11</b> Go services): built the ordering service — native Go PDF invoicing, Click and Payme over JSON-RPC, WebP / CDN images, Firebase fan-out — plus BuckyDrop purchase orders, Measoft delivery, and an OX ERP sync. Two-step AI image search over pgvector: Gemini crops every part, only the tapped crop is embedded and searched, and a miss widens the filter brand + model → brand → catalogue-wide. Catalogue reads sit behind a 30 s cache fronted by <em>singleflight</em>, so a burst of identical requests becomes one query.</li>
+            <li><strong>CentralTour</strong> (flight &amp; hotel platform): owned the markup / commission engine — rules matched across <b class="metric">7</b> dimensions (platform, geography, aggregator, service, hotel, agency, agent profile), one winner per level by specificity; platform layers apply in parallel on a single net base while partner layers cascade (agency, then self), so no other agent's markup can leak in. FX frozen at quote and every quote snapshotted, so payment charges what was shown. Integrated GoGlobal, TBO, and Dida; built the admin-panel backend solo.</li>
+            <li>Optimised Redis caching and parallelised sequential queries in CRUD handlers across Furasentr and Autopark; load-tested with k6 to <b class="metric">700</b> and <b class="metric">500 RPS</b> on the Knative deployment, <b class="metric">90%+</b> test coverage on booking / payment paths.</li>
           </ul>
         </div>
 
@@ -324,7 +337,7 @@
           </div>
           <ul class="b">
             <li>Built start-up products on microservice and monolithic architectures — gRPC between services, REST + Swagger at the edge, JWT + Casbin RBAC, PostgreSQL with Redis, MinIO media, goose migrations, Docker Compose.</li>
-            <li><strong>iMed</strong> (online learning platform, imedteam.uz) — sole backend for web-admin and mobile REST APIs: phone-OTP + JWT with Casbin RBAC, Firebase push, a Telegram ops bot, and a YouTube→S3 pipeline (yt-dlp with a PO-token sidecar clearing bot checks without cookies) via CDN. In production: <b class="metric">8,000+</b> users, <b class="metric">2,000+</b> paid orders, <b class="metric">420M+</b> UZS.</li>
+            <li><strong>iMed</strong> (online learning platform, imedteam.uz) — sole backend for web-admin and mobile REST APIs: phone-OTP + JWT with Casbin RBAC, Firebase push, a Telegram ops bot, and a YouTube→S3 pipeline (yt-dlp with a PO-token sidecar) via CDN. In production: <b class="metric">10,000+</b> users, <b class="metric">3,600+</b> paid orders, <b class="metric">630M+</b> UZS.</li>
             <li>Click Merchant API (prepare / complete): MD5-signed, row-locked idempotent handlers (<b class="metric">SELECT … FOR UPDATE</b>) so retried callbacks never double-charge or double-enrol, with a RESERVED → PAID / CANCELLED / EXPIRED order state machine.</li>
             <li>Promo-code engine — percent / fixed, per-user and total caps, validity windows, per-course scope — enforced by a redemptions ledger with partial unique indexes and cancel / expire release triggers.</li>
             <li>Versioned Redis cache — an <em>entity:version</em> counter bumped on every write is folded into the cache key, so stale lists expire by TTL with no SCAN / KEYS.</li>
@@ -333,23 +346,11 @@
 
         <div class="item">
           <div class="hd">
-            <span class="org">Vector-PVT <span class="role">— Golang Developer</span></span>
+            <span class="org">Vector-PVT <span class="role">— Golang Developer (full-time)</span></span>
             <span class="date">May 2025 – Jul 2025</span>
           </div>
           <ul class="b">
-            <li>Backend for the Vector-Taxi platform across user, admin, and business panels — RESTful APIs with Swagger, Casbin RBAC, and large PostgreSQL and MongoDB datasets.</li>
-          </ul>
-        </div>
-
-        <div class="item">
-          <div class="hd">
-            <span class="org">eAvtodrom <span class="role">— Own product · eavtodrom.uz</span></span>
-            <span class="date">Founder · sole developer</span>
-          </div>
-          <ul class="b">
-            <li>Prep platform for Uzbekistan's driving exam on web, Android, and iOS, built and shipped solo: a 3D practical-exam simulator (B / C / D; exam, training, and per-exercise modes on the official penalty table) plus a theory test bank of <b class="metric">1,110</b> questions in three languages.</li>
-            <li>Go + PostgreSQL backend: Google / Telegram sign-in, daily play limits, inPAY shop; live 1-on-1 theory-test duels with matchmaking; licence numbers with a Luhn check digit; a B2B driving-school cabinet with promo codes, revenue share, and payouts.</li>
-            <li>Open-city mode (OpenStreetMap Tashkent): every wallet change is a ledger row; camera fines, taxi fares, and daily tasks are derived on the server, so the client cannot claim them.</li>
+            <li>Vector-Taxi backend for user, admin, and business panels — REST + Swagger, Casbin RBAC, PostgreSQL and MongoDB.</li>
           </ul>
         </div>
       </section>
