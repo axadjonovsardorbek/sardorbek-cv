@@ -263,9 +263,9 @@
   </header>
 
   <p class="summary">
-    Backend and AI engineer building LLM features into Go systems: RAG with cited sources, LLM-graded
-    simulations, multimodal search over pgvector, and token-level cost control. 2+ years of Go in production; I ship
-    whole products solo with an agentic workflow (Claude Code) — eAvtodrom reached 6,000+ players in its first weeks.
+    Backend and AI engineer building AI features into Go systems: multimodal visual search in production (Gemini vision,
+    embeddings, pgvector). 2+ years of Go in production; I ship whole products solo with an agentic workflow (Claude Code)
+    — eAvtodrom reached 6,000+ players within weeks of launch.
   </p>
 
   <div class="doc">
@@ -273,7 +273,7 @@
       <section>
         <h2>Skills</h2>
         <div class="skills">
-          <div class="grp"><span class="k">AI / LLM</span><span class="v">Gemini (text, vision, TTS, embeddings), RAG with citations, structured JSON output, prompt-injection defence, prompt versioning, token cost tracking</span></div>
+          <div class="grp"><span class="k">AI / LLM</span><span class="v">Gemini (vision, embeddings), multimodal search, vector similarity search with pgvector, structured JSON output</span></div>
           <div class="grp"><span class="k">AI tooling</span><span class="v">Claude Code (agentic development)</span></div>
           <div class="grp"><span class="k">Language</span><span class="v">Go</span></div>
           <div class="grp"><span class="k">Data</span><span class="v">PostgreSQL, pgvector, Redis, MongoDB, SQL</span></div>
@@ -313,21 +313,10 @@
           <ul class="b">
             <li>Driving-exam prep platform (eavtodrom.uz, web / Android / iOS), launched Nov 2026: <b class="metric">6,000+</b> players, <b class="metric">3,600+</b> sign-ups, <b class="metric">2,000+</b> Play downloads, <b class="metric">18,000+</b> drives in the first weeks. A 3D practical-exam simulator (A / B / C / D; exam, training, and per-exercise modes on the official penalty table) plus a theory test bank of <b class="metric">1,110</b> questions in three languages.</li>
             <li>Go + PostgreSQL backend: Google / Telegram sign-in, daily play limits, inPAY shop; live 1-on-1 theory-test duels with matchmaking; licence numbers with a Luhn check digit; a B2B driving-school cabinet with promo codes, revenue share, and payouts.</li>
-            <li>Built solo in ~6 weeks with an agentic workflow — Claude Code under repo-level agent rules, with every change gated by tests in CI. Open-city economy on a ledger, with fines, fares, and tasks derived on the server.</li>
+            <li>Built solo and still in active development, with an agentic workflow — Claude Code under repo-level agent rules, with every change gated by tests in CI. Open-city economy on a ledger, with fines, fares, and tasks derived on the server.</li>
           </ul>
         </div>
 
-        <div class="item">
-          <div class="hd">
-            <span class="org">MedicAI <span class="role">— AI clinical-case simulator · pre-launch</span></span>
-            <span class="date">Sep 2026 – Present</span>
-          </div>
-          <ul class="b">
-            <li>Go backend for medical students: a Gemini patient persona answers history questions in character, while the doctor's actions are classified and graded against the case's expected steps; live vitals over WebSocket, spoken replies via Gemini TTS, and an AI debrief at the end.</li>
-            <li>RAG case and test generation over admin-curated sources — embedded chunks passed as numbered context, strict JSON back with the sources used; user text fenced against prompt injection; versioned prompts editable in the admin panel; drafts published only after admin review.</li>
-            <li>LLM cost control: tokens and cost logged per call and feature, sessions billed in in-app coins per 1k tokens; a mock provider keeps the service testable without a key.</li>
-          </ul>
-        </div>
 
         <div class="item">
           <div class="hd">

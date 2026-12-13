@@ -98,9 +98,7 @@ def json_ld(code, url, strings):
             "url": url,
             "name": t("Sardorbek Axadjonov — Backend & AI Engineer"),
             "description": t(
-                "Backend & AI engineer with 2+ years of Go in production — LLM features "
-                "in Go systems: RAG with cited sources, LLM-graded simulations, "
-                "multimodal search over pgvector, token-level cost control."
+                "Backend & AI engineer with 2+ years of Go in production — AI features in Go systems: multimodal visual search with Gemini vision, embeddings and pgvector, and whole products shipped solo with Claude Code."
             ),
             "isPartOf": {"@id": website_id},
             "about": {"@id": person_id},
@@ -153,9 +151,7 @@ def json_ld(code, url, strings):
             "familyName": "Axadjonov",
             "jobTitle": t("Backend & AI Engineer"),
             "description": t(
-                "Backend & AI engineer building LLM features into Go systems: "
-                "RAG with cited sources, LLM-graded simulations, multimodal search over "
-                "pgvector, and token-level cost control."
+                "Backend & AI engineer building AI features into Go systems: multimodal visual search with Gemini vision, embeddings and pgvector, and whole products shipped solo with Claude Code."
             ),
             "url": SITE + "/",
             "mainEntityOfPage": {"@id": page_id},
@@ -188,7 +184,7 @@ def json_ld(code, url, strings):
                 "occupationLocation": {"@type": "City", "name": "Tashkent"},
                 "skills": "Go, PostgreSQL, Redis, gRPC, Knative, CloudEvents, "
                           "microservices, event-driven architecture, serverless, "
-                          "LLM, RAG, Gemini, embeddings, pgvector, Claude Code",
+                          "LLM, Gemini, embeddings, pgvector, Claude Code",
             },
             "alumniOf": {"@type": "EducationalOrganization", "name": "Najot Ta'lim"},
             "sameAs": [

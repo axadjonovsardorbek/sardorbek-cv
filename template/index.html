@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{{Sardorbek Axadjonov — Backend & AI Engineer}}</title>
-<meta name="description" content="{{Backend & AI engineer with 2+ years of Go in production — LLM features in Go systems: RAG with cited sources, LLM-graded simulations, multimodal search over pgvector, token-level cost control.}}" />
+<meta name="description" content="{{Backend & AI engineer with 2+ years of Go in production — AI features in Go systems: multimodal visual search with Gemini vision, embeddings and pgvector, and whole products shipped solo with Claude Code.}}" />
 <meta name="author" content="Sardorbek Axadjonov" />
-<meta name="keywords" content="{{Sardorbek Axadjonov, Sardor Axadjonov, Sardorbek Akhadjonov, Sardor Akhadjonov, Go backend developer, AI engineer, LLM engineer, RAG, Golang developer Tashkent, backend developer Uzbekistan, microservices, event-driven architecture, Knative, gRPC, PostgreSQL, Redis}}" />
+<meta name="keywords" content="{{Sardorbek Axadjonov, Sardor Axadjonov, Sardorbek Akhadjonov, Sardor Akhadjonov, Go backend developer, AI engineer, LLM engineer, Golang developer Tashkent, backend developer Uzbekistan, microservices, event-driven architecture, Knative, gRPC, PostgreSQL, Redis}}" />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large" />
 <meta name="google-site-verification" content="3deQVrVv2sysbyxMqaCI3CHWej4l76EOcNy4TYBvPHk" />
@@ -31,7 +31,7 @@
 <meta property="og:type" content="profile" />
 <meta property="og:site_name" content="Sardorbek Axadjonov" />
 <meta property="og:title" content="{{Sardorbek Axadjonov — Backend & AI Engineer}}" />
-<meta property="og:description" content="{{LLM features in Go systems: RAG, LLM-graded simulations, multimodal search. 2+ years of Go in production.}}" />
+<meta property="og:description" content="{{AI features in Go systems: multimodal search with Gemini and pgvector. 2+ years of Go in production.}}" />
 <meta property="og:url" content="__CANONICAL__" />
 <meta property="og:image" content="__SITE__/og.png" />
 <meta property="og:image:secure_url" content="__SITE__/og.png" />
@@ -1670,9 +1670,7 @@
     </div>
     <h1><span class="row"><span>Sardorbek</span></span> <span class="row"><span class="line2">Axadjonov</span></span></h1>
     <p class="lede">
-      <strong>{{Backend &amp; AI engineer}}</strong> {{building LLM features into Go systems: RAG with cited sources,
-      LLM-graded simulations, multimodal search over pgvector, and token-level cost control. 2+ years of Go in production;
-      I ship whole products solo with an agentic workflow (Claude Code) &mdash; eAvtodrom reached 6,000+ players in its first weeks.}}
+      <strong>{{Backend &amp; AI engineer}}</strong> {{building AI features into Go systems: multimodal visual search in production (Gemini vision, embeddings, pgvector). 2+ years of Go in production; I ship whole products solo with an agentic workflow (Claude Code) &mdash; eAvtodrom reached 6,000+ players within weeks of launch.}}
     </p>
     <p class="meta-row">
       <a href="tel:+998200070424">+998 20 007 04 24</a>
@@ -1729,7 +1727,7 @@
         <span class="rule"></span>
       </div>
       <dl class="skills reveal">
-        <div class="skill-row"><dt>AI / LLM</dt><dd>{{Gemini (text, vision, TTS, embeddings), RAG with citations, structured JSON output, prompt-injection defence, prompt versioning, token cost tracking}}</dd></div>
+        <div class="skill-row"><dt>AI / LLM</dt><dd>{{Gemini (vision, embeddings), multimodal search, vector similarity search with pgvector, structured JSON output}}</dd></div>
         <div class="skill-row"><dt>{{AI tooling}}</dt><dd>{{Claude Code (agentic development)}}</dd></div>
         <div class="skill-row"><dt>{{Language}}</dt><dd>Go</dd></div>
         <div class="skill-row"><dt>{{Data}}</dt><dd>PostgreSQL, pgvector, Redis, MongoDB, SQL</dd></div>
@@ -1758,14 +1756,7 @@
           <span class="when">{{Oct 2026 &mdash; Present}}</span>
           <ul>
             <li>{{Driving-exam prep platform on web, Android and iOS, launched November 2026: 6,000+ players, 3,600+ sign-ups, 2,000+ Google Play downloads and 18,000+ drives in its first weeks &mdash; detail in Selected Work below.}}</li>
-            <li>{{Built solo in about six weeks with an agentic workflow: Claude Code working under repo-level agent rules, every change gated by tests in CI.}}</li>
-          </ul>
-        </article>
-        <article class="job reveal">
-          <h3>MedicAI <span class="role">{{&mdash; AI clinical-case simulator &middot; pre-launch}}</span></h3>
-          <span class="when">{{Sep 2026 &mdash; Present}}</span>
-          <ul>
-            <li>{{Go backend for an AI clinical-case simulator for medical students, not yet launched &mdash; detail in Selected Work below.}}</li>
+            <li>{{Built solo since October 2026 and still in active development, with an agentic workflow: Claude Code working under repo-level agent rules, every change gated by tests in CI.}}</li>
           </ul>
         </article>
         <article class="job reveal">
@@ -1841,17 +1832,6 @@
               </svg>
             </div>
           </figure>
-        </article>
-        <article class="proj proj-static reveal" id="proj-medicai">
-          <div class="head">
-            <h3>MedicAI</h3>
-            <span class="kind">{{AI clinical-case simulator &middot; pre-launch}}</span>
-          </div>
-          <p>{{Go backend for an AI clinical-case simulator for medical students; not launched yet. A Gemini patient persona answers history questions in character, while the doctor's actions &mdash; a drug and dose, an ECG, intubation &mdash; are classified and graded against the case's expected steps. Live vitals stream over WebSocket, the patient speaks through Gemini TTS, and the run ends with an AI debrief that is regenerated on read if generation failed at the finish.}}</p>
-          <p>{{Cases and tests are generated with RAG over sources the admin curates: embedded chunks go into the prompt as numbered context, and the model returns strict JSON naming the sources it actually used. User text is fenced so it cannot break out of the prompt, prompts are versioned and editable in the admin panel, and a generated case goes live only after an admin publishes it. Every call logs its tokens and cost per feature; a session is billed in in-app coins per 1,000 tokens, and a mock provider keeps the whole service testable without an API key.}}</p>
-          <div class="tags">
-            <span class="tag">Go</span><span class="tag">Gin</span><span class="tag">PostgreSQL</span><span class="tag">Gemini</span><span class="tag">RAG</span><span class="tag">WebSocket</span><span class="tag">TTS</span>
-          </div>
         </article>
         <article class="proj proj-static reveal" id="proj-centraltour">
           <div class="head">
@@ -2878,7 +2858,6 @@
       { ic: "{}", label: "Furasentr", sub: "{{project · freight marketplace}}", run: jump("#proj-furasentr") },
       { ic: "{}", label: "Furasentr Autopark", sub: "{{project · fleet management}}", run: jump("#proj-autopark") },
       { ic: "{}", label: "eAvtodrom", sub: "{{project · driving-exam simulator}}", run: jump("#proj-eavtodrom") },
-      { ic: "{}", label: "MedicAI", sub: "{{project · AI clinical simulator}}", run: jump("#proj-medicai") },
       { ic: "{}", label: "iMed", sub: "{{project · learning platform}}", run: jump("#proj-imed") },
       { ic: "↓", label: "{{Download CV}}", sub: "{{pdf}}", run: openUrl("cv.pdf") },
       { ic: "@", label: "{{Copy email}}", sub: EMAIL, run: copyAction(EMAIL, "{{Email}}") },
