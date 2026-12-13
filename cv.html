@@ -123,6 +123,9 @@
   }
   header .meta .sep { color: var(--ink-3); margin: 0 5px; }
 
+  .org a, ul.b a, .blk a { color: inherit; text-decoration: underline; text-decoration-thickness: 0.5pt; text-underline-offset: 1.5pt; }
+  .badge { display: block; margin-top: 6pt; }
+  .badge img { width: 100%; border-radius: 4pt; display: block; }
   .summary {
     font-size: 8.9pt;
     line-height: 1.4;
@@ -299,6 +302,7 @@
         <div class="blk">
           <strong>Claude 101</strong> · <a href="https://academy.claude.com/verify/7287a0be9da28c5e4bc4a6df56492afd">verify</a> · <a href="https://www.axadjonovsardorbek.uz/assets/claude-101-badge.pdf">PDF</a><br />
           <span class="muted">Claude Academy (Anthropic) · Dec 2026</span>
+          <a class="badge" href="https://academy.claude.com/verify/7287a0be9da28c5e4bc4a6df56492afd"><img src="assets/claude-101-badge.png" alt="Claude 101 course completion badge, Claude Academy, December 2026" /></a>
         </div>
       </section>
 
@@ -314,11 +318,11 @@
 
         <div class="item">
           <div class="hd">
-            <span class="org">eAvtodrom <span class="role">— Founder · sole developer</span></span>
+            <span class="org"><a href="https://eavtodrom.uz">eAvtodrom</a> <span class="role">— Founder · sole developer</span></span>
             <span class="date">Oct 2026 – Present</span>
           </div>
           <ul class="b">
-            <li>Driving-exam prep platform (eavtodrom.uz, web / Android / iOS), launched Nov 2026: <b class="metric">6,000+</b> players, <b class="metric">3,600+</b> sign-ups, <b class="metric">3,000+</b> Play downloads; a theory test bank of <b class="metric">1,110</b> questions in three languages.</li>
+            <li>Driving-exam prep platform (<a href="https://eavtodrom.uz">eavtodrom.uz</a>, web / Android / iOS), launched Nov 2026: <b class="metric">6,000+</b> players, <b class="metric">3,600+</b> sign-ups, <b class="metric">3,000+</b> Play downloads; a theory test bank of <b class="metric">1,110</b> questions in three languages.</li>
             <li>3D practical-exam simulator in three.js: A / B / C / D categories with exam, training, and per-exercise modes scored by the official penalty table; vehicle physics with manual and automatic gearboxes; an open Tashkent city built from OpenStreetMap data, tuned to load in seconds on budget phones.</li>
             <li>Go + PostgreSQL backend: Google / Telegram sign-in, daily play limits, inPAY shop; live 1-on-1 theory-test duels with matchmaking; licence numbers with a Luhn check digit; a B2B driving-school cabinet with promo codes, revenue share, and payouts; partner referrals via a Telegram bot.</li>
             <li>Open-city economy on a ledger — every wallet change is a row; camera fines, taxi fares, and daily tasks are computed on the server, so the client cannot claim them.</li>
@@ -348,7 +352,7 @@
             <span class="date">Sep 2024 – Feb 2026</span>
           </div>
           <ul class="b">
-            <li><strong>iMed</strong> (online learning platform, imedteam.uz) — sole backend for web-admin and mobile REST APIs: phone-OTP + JWT with Casbin RBAC, Firebase push, a Telegram ops bot, and a YouTube→S3 pipeline (yt-dlp with a PO-token sidecar) via CDN. In production: <b class="metric">10,000+</b> users, <b class="metric">3,600+</b> paid orders, <b class="metric">630M+</b> UZS.</li>
+            <li><strong>iMed</strong> (online learning platform, <a href="https://imedteam.uz">imedteam.uz</a>) — sole backend for web-admin and mobile REST APIs: phone-OTP + JWT with Casbin RBAC, Firebase push, a Telegram ops bot, and a YouTube→S3 pipeline (yt-dlp with a PO-token sidecar) via CDN. In production: <b class="metric">10,000+</b> users, <b class="metric">3,600+</b> paid orders, <b class="metric">630M+</b> UZS.</li>
             <li>Click Merchant API (prepare / complete): MD5-signed, row-locked idempotent handlers (<b class="metric">SELECT … FOR UPDATE</b>) so retried callbacks never double-charge or double-enrol, with a RESERVED → PAID / CANCELLED / EXPIRED order state machine.</li>
           </ul>
         </div>
