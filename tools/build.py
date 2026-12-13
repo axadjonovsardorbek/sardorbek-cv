@@ -88,7 +88,7 @@ def json_ld(code, url, strings):
             "@id": website_id,
             "url": SITE + "/",
             "name": "Sardorbek Axadjonov",
-            "description": t("Portfolio and CV of Sardorbek Axadjonov, Go backend developer."),
+            "description": t("Portfolio and CV of Sardorbek Axadjonov, backend & AI engineer."),
             "inLanguage": code,
             "publisher": {"@id": person_id},
         },
@@ -96,18 +96,18 @@ def json_ld(code, url, strings):
             "@type": "ProfilePage",
             "@id": page_id,
             "url": url,
-            "name": t("Sardorbek Axadjonov — Go Backend Developer"),
+            "name": t("Sardorbek Axadjonov — Backend & AI Engineer"),
             "description": t(
-                "Go backend developer with 2+ years in production — microservices and "
-                "event-driven serverless systems for travel, e-commerce, and "
-                "fleet-management platforms."
+                "Backend & AI engineer with 2+ years of Go in production — LLM features "
+                "in Go systems: RAG with cited sources, LLM-graded simulations, "
+                "multimodal search over pgvector, token-level cost control."
             ),
             "isPartOf": {"@id": website_id},
             "about": {"@id": person_id},
             "mainEntity": {"@id": person_id},
             "primaryImageOfPage": {"@id": image_id},
             "inLanguage": code,
-            "dateModified": "2026-09-09",
+            "dateModified": "2026-12-13",
         },
         {
             "@type": "ImageObject",
@@ -120,7 +120,7 @@ def json_ld(code, url, strings):
             # The page renders this same file in a visible <img>, so it is the
             # one a thumbnail should come from rather than a diagram or icon.
             "representativeOfPage": True,
-            "caption": t("Sardorbek Axadjonov — Go backend developer"),
+            "caption": t("Sardorbek Axadjonov — Backend & AI engineer"),
         },
         {
             "@type": "DigitalDocument",
@@ -151,11 +151,11 @@ def json_ld(code, url, strings):
             ],
             "givenName": "Sardorbek",
             "familyName": "Axadjonov",
-            "jobTitle": t("Backend Developer"),
+            "jobTitle": t("Backend & AI Engineer"),
             "description": t(
-                "Go backend developer with 2+ years in production, building microservices "
-                "and event-driven serverless systems for travel, e-commerce, and "
-                "fleet-management platforms."
+                "Backend & AI engineer building LLM features into Go systems: "
+                "RAG with cited sources, LLM-graded simulations, multimodal search over "
+                "pgvector, and token-level cost control."
             ),
             "url": SITE + "/",
             "mainEntityOfPage": {"@id": page_id},
@@ -178,17 +178,19 @@ def json_ld(code, url, strings):
                 "Go", "PostgreSQL", "Redis", "MongoDB", "gRPC", "REST APIs",
                 "Knative", "CloudEvents", "Casbin", "Docker", "GitLab CI", "k6",
                 "Microservices", "Event-driven architecture", "Serverless",
+                "Large language models", "Retrieval-augmented generation", "Gemini API",
+                "Embeddings", "pgvector", "Prompt engineering", "Claude Code",
             ],
             "hasOccupation": {
                 "@type": "Occupation",
-                "name": t("Backend Developer"),
+                "name": t("Backend & AI Engineer"),
                 "occupationalCategory": "15-1252.00",
                 "occupationLocation": {"@type": "City", "name": "Tashkent"},
                 "skills": "Go, PostgreSQL, Redis, gRPC, Knative, CloudEvents, "
-                          "microservices, event-driven architecture, serverless",
+                          "microservices, event-driven architecture, serverless, "
+                          "LLM, RAG, Gemini, embeddings, pgvector, Claude Code",
             },
             "alumniOf": {"@type": "EducationalOrganization", "name": "Najot Ta'lim"},
-            "worksFor": {"@type": "Organization", "name": "UDEVS"},
             "sameAs": [
                 "https://github.com/axadjonovsardorbek",
                 "https://www.linkedin.com/in/sardorbek-axadjonov-b28603295/",
