@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{{Sardorbek Axadjonov — Backend & AI Engineer}}</title>
-<meta name="description" content="{{Backend & AI engineer with 2+ years of Go in production — AI features in Go systems: multimodal visual search with Gemini vision, embeddings and pgvector, and whole products shipped solo with Claude Code.}}" />
+<meta name="description" content="{{Backend & AI engineer who ships whole products solo with Claude Code, with 2+ years of Go in production — AI features in Go systems: multimodal visual search with Gemini vision, embeddings and pgvector.}}" />
 <meta name="author" content="Sardorbek Axadjonov" />
 <meta name="keywords" content="{{Sardorbek Axadjonov, Sardor Axadjonov, Sardorbek Akhadjonov, Sardor Akhadjonov, Go backend developer, AI engineer, LLM engineer, Golang developer Tashkent, backend developer Uzbekistan, microservices, event-driven architecture, Knative, gRPC, PostgreSQL, Redis}}" />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -1684,8 +1684,8 @@
 
 <div class="ticker" aria-hidden="true">
   <ul>
-    <li><span>Go</span><span>PostgreSQL</span><span>Redis</span><span>gRPC</span><span>Knative</span><span>CloudEvents</span><span>Casbin</span><span>k6</span><span>Docker</span><span>GitLab&nbsp;CI</span><span>MinIO</span><span>S3</span><span>Gemini</span><span>MongoDB</span><span>Gin</span><span>chi</span></li>
-    <li><span>Go</span><span>PostgreSQL</span><span>Redis</span><span>gRPC</span><span>Knative</span><span>CloudEvents</span><span>Casbin</span><span>k6</span><span>Docker</span><span>GitLab&nbsp;CI</span><span>MinIO</span><span>S3</span><span>Gemini</span><span>MongoDB</span><span>Gin</span><span>chi</span></li>
+    <li><span>Go</span><span>PostgreSQL</span><span>Redis</span><span>gRPC</span><span>Knative</span><span>CloudEvents</span><span>Casbin</span><span>k6</span><span>Docker</span><span>GitLab&nbsp;CI</span><span>MinIO</span><span>S3</span><span>Claude Code</span><span>Gemini</span><span>MongoDB</span><span>Gin</span><span>chi</span></li>
+    <li><span>Go</span><span>PostgreSQL</span><span>Redis</span><span>gRPC</span><span>Knative</span><span>CloudEvents</span><span>Casbin</span><span>k6</span><span>Docker</span><span>GitLab&nbsp;CI</span><span>MinIO</span><span>S3</span><span>Claude Code</span><span>Gemini</span><span>MongoDB</span><span>Gin</span><span>chi</span></li>
   </ul>
 </div>
 
@@ -1755,7 +1755,7 @@
           <span class="when">{{Oct 2026 &mdash; Present}}</span>
           <ul>
             <li>{{Driving-exam prep platform on web, Android and iOS, launched November 2026: 6,000+ players, 3,600+ sign-ups and 3,000+ Google Play downloads &mdash; detail in Selected Work below.}}</li>
-            <li>{{Built solo since October 2026 and still in active development, with an agentic workflow: Claude Code working under repo-level agent rules (layout, commands, deploy, secret handling), every change gated by tests in CI.}}</li>
+            <li>{{Built solo since October 2026 with Claude Code under repo-level agent rules (layout, commands, deploy, secret handling), every change gated by tests in CI: the MVP practice ground shipped in 2 weeks, the open Tashkent city with load-time optimisation followed in November, and the theory tests in December.}}</li>
           </ul>
         </article>
         <article class="job reveal">
@@ -1776,7 +1776,7 @@
           </ul>
         </article>
         <article class="job reveal">
-          <h3>Vector-PVT <span class="role">{{&mdash; Golang Developer (full-time)}}</span></h3>
+          <h3>Vector-PVT <span class="role">{{&mdash; Golang Developer (contract)}}</span></h3>
           <span class="when">{{May 2025 &mdash; Jul 2025}}</span>
           <ul>
             <li>{{Backend for the Vector-Taxi platform across user, admin, and business panels &mdash; RESTful APIs with Swagger, Casbin RBAC, and large PostgreSQL and MongoDB datasets.}}</li>
@@ -2367,6 +2367,7 @@
             <span class="kind">{{online learning platform &middot; imedteam.uz}}</span>
           </div>
           <p>{{Sole backend for the web-admin and mobile REST APIs &mdash; phone-OTP + JWT auth with Casbin RBAC, Firebase push, a Telegram ops bot, and a YouTube&rarr;S3 video pipeline (yt-dlp with a PO-token sidecar to clear bot checks without cookies) served through a CDN. Click Merchant API with MD5-signed, row-locked idempotent handlers (}}<code>SELECT &hellip; FOR UPDATE</code>{{) so retried callbacks never double-charge or double-enrol. Promo-code engine &mdash; percent / fixed, per-user and total caps, validity windows, per-course scope &mdash; enforced by a redemptions ledger with partial unique indexes and cancel / expire release triggers. Versioned Redis cache: an}} <code>entity:version</code> {{counter bumped on every write is folded into the cache key, so stale lists expire by TTL with no SCAN / KEYS.}}</p>
+          <p>{{Reviewed Claude Code output on paid access and caught two bugs: a premium purchase opened subject content (subject → course → module → lesson → materials) without checking the purchase, and repeated taps on a payment option created a new transaction each time; fixed both, making transaction creation idempotent.}}</p>
           <div class="dg-tabs" role="tablist" aria-label="{{iMed architecture flows}}">
             <button class="dg-tab is-on" type="button" role="tab" aria-selected="true" data-dg="pay">{{Payment}}</button>
             <button class="dg-tab" type="button" role="tab" aria-selected="false" data-dg="cache">{{Cache invalidation}}</button>

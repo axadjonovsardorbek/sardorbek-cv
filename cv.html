@@ -125,7 +125,7 @@
 
   .org a, ul.b a, .blk a { color: inherit; text-decoration: underline; text-decoration-thickness: 0.5pt; text-underline-offset: 1.5pt; }
   .badge { display: block; margin-top: 6pt; }
-  .badge img { width: 100%; border-radius: 4pt; display: block; }
+  .badge img { width: 55%; border-radius: 4pt; display: block; }
   .summary {
     font-size: 8.9pt;
     line-height: 1.4;
@@ -324,12 +324,23 @@
           <ul class="b">
             <li>Driving-exam prep platform (<a href="https://eavtodrom.uz">eavtodrom.uz</a>, web / Android / iOS), launched Nov 2026: <b class="metric">6,000+</b> players, <b class="metric">3,600+</b> sign-ups, <b class="metric">3,000+</b> Play downloads; a theory test bank of <b class="metric">1,110</b> questions in three languages.</li>
             <li>3D practical-exam simulator in three.js: A / B / C / D categories with exam, training, and per-exercise modes scored by the official penalty table; vehicle physics with manual and automatic gearboxes; an open Tashkent city built from OpenStreetMap data, tuned to load in seconds on budget phones.</li>
-            <li>Go + PostgreSQL backend: Google / Telegram sign-in, daily play limits, inPAY shop; live 1-on-1 theory-test duels with matchmaking; licence numbers with a Luhn check digit; a B2B driving-school cabinet with promo codes, revenue share, and payouts; partner referrals via a Telegram bot.</li>
-            <li>Open-city economy on a ledger — every wallet change is a row; camera fines, taxi fares, and daily tasks are computed on the server, so the client cannot claim them.</li>
-            <li>Built solo and still in active development, with an agentic workflow — Claude Code under repo-level agent rules, with every change gated by tests in CI.</li>
+            <li>Go + PostgreSQL backend: Google / Telegram sign-in, daily play limits, inPAY shop; live 1-on-1 theory-test duels with matchmaking; a B2B driving-school cabinet with promo codes, revenue share, and payouts; partner referrals via a Telegram bot.</li>
+            <li>Open-city economy on a ledger: camera fines, taxi fares, and daily tasks are computed on the server.</li>
+            <li>Built solo with Claude Code under repo-level agent rules, every change gated by tests in CI: the MVP practice ground shipped in <b class="metric">2</b> weeks, the open Tashkent city with load-time optimisation followed in November, the theory tests in December.</li>
           </ul>
         </div>
 
+
+        <div class="item">
+          <div class="hd">
+            <span class="org">MedicAI <span class="role">— Backend Developer (sole backend)</span></span>
+            <span class="date">Sep 2026 – Present</span>
+          </div>
+          <ul class="b">
+            <li>AI clinical-case simulator for doctors; I own the backend and its AI: an LLM plays the patient (voice in / out), an AI grader scores every exam, lab, ECG, and medication in JSON mode, and vitals react live; AI debrief at the end.</li>
+            <li>RAG over clinical guidelines with pgvector; DB-stored prompts and model params edited live; token and USD cost logged per feature. Backend built with Claude Code (<b class="metric">81</b> commits), with a mock AI client so tests run without API calls.</li>
+          </ul>
+        </div>
 
         <div class="item">
           <div class="hd">
@@ -340,9 +351,9 @@
             <li>Led a 5-person team (frontend, backend, mobile, QA, PM) on two Furasentr products — task breakdown, code review, and releases on a Knative event-driven stack.</li>
             <li><strong>Furasentr Autopark</strong> (multi-tenant fleet SaaS): backend for four role-based apps with per-company scoping; telemetry folds GPS fixes within ~50 m into stop clusters — an hour parked writes <b class="metric">1</b> row, not ~180.</li>
             <li><strong>Furasentr</strong> (truck-parts e-commerce, <b class="metric">11</b> Go services): built the ordering service — native Go PDF invoicing, Click and Payme over JSON-RPC, Firebase fan-out — plus BuckyDrop, Measoft delivery, and an OX ERP sync.</li>
-            <li><strong>AI visual part search</strong> (Gemini vision + embeddings + pgvector): a buyer's photo is split into up to <b class="metric">12</b> labelled part crops (uz / ru / en) in ~5–8 s; only the tapped crop is embedded — one call, not twelve — and matched against <b class="metric">10,000+</b> catalogue products in ~5 s, returning the top <b class="metric">20</b> above a score floor; a miss widens brand + model → brand → catalogue.</li>
-            <li><strong><a href="https://new.centraltour.uz/en/flights">CentralTour</a></strong> (flight &amp; hotel platform): owned the markup / commission engine — rules matched across <b class="metric">7</b> dimensions, one winner per level by specificity; FX frozen at quote so payment charges what was shown.</li>
-            <li>Optimised Redis caching and parallelised sequential queries in CRUD handlers across Furasentr and Autopark; load-tested with k6 to <b class="metric">700</b> and <b class="metric">500 RPS</b> on the Knative deployment, <b class="metric">90%+</b> test coverage on booking / payment paths.</li>
+            <li><strong>AI visual part search</strong> (Gemini vision + embeddings + pgvector): a buyer's photo is split into up to <b class="metric">12</b> labelled part crops (uz / ru / en) in ~5–8 s; only the tapped crop is embedded — one call, not twelve — and matched against <b class="metric">10,000+</b> catalogue products in ~5 s, returning the top <b class="metric">20</b> above a score floor.</li>
+            <li><strong><a href="https://new.centraltour.uz/en/flights">CentralTour</a></strong> (flight &amp; hotel platform): owned the markup / commission engine — rules matched across <b class="metric">7</b> dimensions, one winner per level by specificity; FX frozen at quote.</li>
+            <li>Redis caching and parallel queries; load-tested with k6 to <b class="metric">700</b> and <b class="metric">500 RPS</b> on the Knative deployment, <b class="metric">90%+</b> test coverage on booking / payment paths.</li>
           </ul>
         </div>
 
@@ -354,12 +365,13 @@
           <ul class="b">
             <li><strong>iMed</strong> (online learning platform, <a href="https://imedteam.uz">imedteam.uz</a>) — sole backend for web-admin and mobile REST APIs: phone-OTP + JWT with Casbin RBAC, Firebase push, a Telegram ops bot, and a YouTube→S3 pipeline (yt-dlp with a PO-token sidecar) via CDN. In production: <b class="metric">10,000+</b> users, <b class="metric">3,600+</b> paid orders, <b class="metric">630M+</b> UZS.</li>
             <li>Click Merchant API (prepare / complete): MD5-signed, row-locked idempotent handlers (<b class="metric">SELECT … FOR UPDATE</b>) so retried callbacks never double-charge or double-enrol, with a RESERVED → PAID / CANCELLED / EXPIRED order state machine.</li>
+            <li>Reviewed Claude Code output on paid access and caught two bugs: a premium purchase opened subject content (subject → course → module → lesson → materials) without checking the purchase, and repeated taps on a payment option created a new transaction each time; fixed both, making transaction creation idempotent.</li>
           </ul>
         </div>
 
         <div class="item">
           <div class="hd">
-            <span class="org">Vector-PVT <span class="role">— Golang Developer (full-time)</span></span>
+            <span class="org">Vector-PVT <span class="role">— Golang Developer (contract)</span></span>
             <span class="date">May 2025 – Jul 2025</span>
           </div>
           <ul class="b">

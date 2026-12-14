@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Sardorbek Axadjonov — Portfolio</title>
+<meta name="robots" content="noindex" />
+<!--
+  Print source for /portfolio.pdf.
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu \
+    --no-pdf-header-footer --print-to-pdf=portfolio.pdf --virtual-time-budget=9000 portfolio.html
+-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  :root { --ink:#1b2430; --ink-2:#59626f; --ink-3:#8a929d; --rule:#dce0e6; --accent:#1f3f7a;
+    --sans:"IBM Plex Sans",-apple-system,sans-serif; --mono:"IBM Plex Mono",Menlo,monospace; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--ink); font-family: var(--sans);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 297mm; height: 210mm; padding: 13mm 15mm 11mm; display: flex; flex-direction: column;
+    page-break-after: always; overflow: hidden; position: relative; }
+  .page:last-child { page-break-after: auto; }
+  header.p { display: grid; grid-template-columns: 1fr auto; gap: 4mm 10mm; align-items: end;
+    border-bottom: 1px solid var(--rule); padding-bottom: 4mm; margin-bottom: 5mm; }
+  .kicker { font: 500 7.5pt var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  h2 { margin: 1mm 0 0; font-size: 20pt; font-weight: 700; letter-spacing: -.01em; }
+  h2 a { color: inherit; text-decoration: none; }
+  .role { font-size: 10pt; color: var(--ink-2); margin-top: 1mm; }
+  .stats { display: flex; gap: 7mm; text-align: right; }
+  .stats b { display: block; font-size: 15pt; color: var(--accent); }
+  .stats span { font: 7pt var(--mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; }
+  .body { display: grid; grid-template-columns: 68mm 1fr; gap: 7mm; flex: 1; min-height: 0; }
+  .notes { font-size: 8.6pt; line-height: 1.45; color: var(--ink); }
+  .notes ul { margin: 0; padding-left: 4mm; }
+  .notes li { margin-bottom: 2.2mm; }
+  .notes li::marker { color: var(--ink-3); }
+  .stack { margin-top: 3mm; font: 7.3pt/1.6 var(--mono); color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: 2.5mm; }
+  .shots { display: grid; gap: 3mm; min-height: 0; }
+  figure { margin: 0; display: flex; flex-direction: column; min-height: 0; }
+  figure img { width: 100%; height: 100%; object-fit: cover; object-position: top; border: 1px solid var(--rule);
+    border-radius: 2mm; min-height: 0; display: block; }
+  figcaption { font: 6.8pt var(--mono); color: var(--ink-3); margin-top: 1.2mm; }
+  .phone img { object-fit: contain; object-position: top; border: 0; border-radius: 0; height: auto; max-height: 100%; object-view-box: inset(4% 0 0 0); }
+  .wide .body { grid-template-columns: 1fr; gap: 4mm; }
+  .wide .notes { display: grid; grid-template-columns: 2fr 1fr; gap: 8mm; }
+  .wide .notes ul { columns: 2; column-gap: 8mm; }
+  .wide .stack { margin-top: 0; border-top: 0; border-left: 1px solid var(--rule); padding: 0 0 0 4mm; }
+  .mock img { object-fit: contain; border: 0; border-radius: 2mm; height: auto; max-height: calc(100% - 4mm); }
+  .fit img { object-fit: contain; background: #f4f6f9; }
+  .foot { position: absolute; left: 15mm; right: 15mm; bottom: 5mm; display: flex; justify-content: space-between;
+    font: 6.5pt var(--mono); color: var(--ink-3); }
+  .tag { display: inline-block; font: 500 6.8pt var(--mono); border: 1px solid #c9863a; color: #a8621c;
+    border-radius: 1mm; padding: .3mm 1.5mm; margin-left: 2mm; vertical-align: 4pt; }
+
+  /* cover */
+  .cover { justify-content: space-between; }
+  .cover h1 { font-size: 34pt; margin: 0; letter-spacing: -.02em; }
+  .cover .sub { font-size: 13pt; color: var(--ink-2); margin-top: 2mm; }
+  .cover .contacts { font: 8.5pt var(--mono); color: var(--ink-2); margin-top: 5mm; }
+  .cover .contacts a { color: inherit; text-decoration: none; }
+  .index { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4mm; }
+  .index div { border-top: 2px solid var(--accent); padding-top: 2.5mm; font-size: 8.5pt; color: var(--ink-2); line-height: 1.4; }
+  .index b { display: block; color: var(--ink); font-size: 11pt; margin-bottom: 1mm; }
+  .index i { font-style: normal; font: 7pt var(--mono); color: var(--ink-3); display: block; margin-bottom: 1.5mm; }
+  .hero { height: 98mm; }
+  .hero img { width: 100%; height: 100%; object-fit: cover; border-radius: 2mm; }
+  .links { display: flex; flex-wrap: wrap; gap: 1.6mm; margin-top: 2.5mm; }
+  .links a { font: 500 7pt var(--mono); color: var(--accent); text-decoration: none; border: 1px solid #c4cfe3;
+    background: #f3f6fb; border-radius: 1.2mm; padding: .7mm 2mm; }
+  .links a::after { content: " ↗"; color: var(--ink-3); }
+  header.p { border-bottom: 0; position: relative; padding-left: 4mm; }
+  header.p::before { content: ""; position: absolute; left: 0; top: 1mm; bottom: 4mm; width: 1.2mm; background: var(--accent); border-radius: 1mm; }
+  header.p::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; border-bottom: 1px solid var(--rule); }
+  .foot a { color: inherit; text-decoration: none; }
+  .index a { text-decoration: none; color: inherit; display: block; border-top: 2px solid var(--accent); padding-top: 2.5mm;
+    font-size: 8.5pt; color: var(--ink-2); line-height: 1.4; }
+  .index em { font-style: normal; font: 6.8pt var(--mono); color: var(--accent); display: block; margin-top: 1.5mm; }
+  .cover .contacts a { border-bottom: .5pt solid var(--rule-strong, #b7bec8); }
+  .hero { position: relative; }
+  .hero span { position: absolute; left: 4mm; bottom: 4mm; font: 500 7pt var(--mono); color: #fff; background: rgba(15,22,35,.7);
+    padding: 1mm 2.5mm; border-radius: 1mm; }
+</style>
+</head>
+<body>
+
+<!-- 1 · cover -->
+<section class="page cover" id="top">
+  <div>
+    <div class="kicker">Portfolio · 2024 – 2026</div>
+    <h1>Sardorbek Axadjonov</h1>
+    <div class="sub">Backend &amp; AI Engineer — I ship AI products with Claude Code · Go, PostgreSQL, Gemini, pgvector</div>
+    <div class="contacts">
+      <a href="https://www.axadjonovsardorbek.uz">axadjonovsardorbek.uz</a> ·
+      <a href="mailto:axadjonovsardorbeck@gmail.com">axadjonovsardorbeck@gmail.com</a> ·
+      <a href="tel:+998200070424">+998 20 007 04 24</a> ·
+      <a href="https://github.com/axadjonovsardorbek">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/sardorbek-axadjonov-b28603295/">LinkedIn</a> ·
+      <a href="https://t.me/axadjonovsardorbek">Telegram</a>
+    </div>
+    <div class="links">
+      <a href="https://www.axadjonovsardorbek.uz/cv.pdf">CV (PDF)</a>
+      <a href="https://www.axadjonovsardorbek.uz">Website</a>
+      <a href="https://academy.claude.com/verify/7287a0be9da28c5e4bc4a6df56492afd">Claude 101 certificate</a>
+    </div>
+  </div>
+  <a class="hero" href="https://eavtodrom.uz"><figure style="height:100%"><img src="assets/portfolio/ea-03-city.jpg" alt="" /></figure><span>eAvtodrom · open Tashkent city in the browser · eavtodrom.uz</span></a>
+  <div class="index">
+    <a href="#p2"><i>01 · own product</i><b>eAvtodrom</b>Driving-exam platform with a 3D simulator, built with Claude Code. 6,000+ players.<em>→ page 2–3</em></a>
+    <a href="#p4"><i>02 · sole backend · AI</i><b>MedicAI</b>Backend: LLM patient, AI grader, RAG on guidelines, voice; built with Claude Code.<em>→ page 4–5</em></a>
+    <a href="#p6"><i>03 · UDEVS · team lead</i><b>Furasentr</b>AI photo search: Gemini vision + pgvector over 10,000+ products in ~5 s.<em>→ page 6</em></a>
+    <a href="#p7"><i>04 · UDEVS</i><b>CentralTour</b>Flight &amp; hotel booking; markup / commission engine.<em>→ page 7</em></a>
+    <a href="#p8"><i>05 · Cody Soft</i><b>iMed</b>Medical e-learning. 10,000+ users, 630M+ UZS paid.<em>→ page 8</em></a>
+  </div>
+</section>
+
+<!-- 2 · eAvtodrom -->
+<section class="page" id="p2">
+  <header class="p">
+    <div><div class="kicker">01 · Founder · sole developer · Oct 2026 – now</div>
+      <h2><a href="https://eavtodrom.uz">eAvtodrom</a></h2>
+      <div class="role">Driving-exam prep for Uzbekistan — web, Android, iOS · eavtodrom.uz</div>
+      <div class="links"><a href="https://eavtodrom.uz">eavtodrom.uz</a><a href="https://play.google.com/store/apps/details?id=uz.eavtodrom.app">Google Play</a></div></div>
+    <div class="stats"><div><b>6,000+</b><span>players</span></div><div><b>3,600+</b><span>sign-ups</span></div><div><b>3,000+</b><span>Play installs</span></div><div><b>1,110</b><span>questions</span></div></div>
+  </header>
+  <div class="body">
+    <div class="notes">
+      <ul>
+        <li>3D practical-exam simulator in three.js: A / B / C / D categories, exam, training and per-exercise modes scored by the official penalty table.</li>
+        <li>Vehicle physics with manual and automatic gearboxes; an open Tashkent city built from OpenStreetMap data, tuned to load in seconds on budget phones.</li>
+        <li>Go + PostgreSQL backend: Google / Telegram sign-in, daily limits, inPAY shop, live 1-on-1 theory duels with matchmaking.</li>
+        <li>Open-city economy on a ledger — camera fines, taxi fares and daily tasks computed on the server.</li>
+        <li><b>Built solo with Claude Code</b> — CLAUDE.md agent rules, custom skills and plan → implement → test loops; every change gated by tests in CI before deploy. MVP practice ground shipped in <b>2 weeks</b>; open city with load-time optimisation in November; theory tests in December.</li>
+      </ul>
+      <div class="stack"><b>Claude Code</b> · Go · PostgreSQL · three.js · Telegram Bot API · inPAY · GitHub Actions</div>
+    </div>
+    <div class="shots" style="grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;">
+      <figure><a href="https://eavtodrom.uz" style="display:contents"><img src="assets/portfolio/ea-01-home.jpg" alt="" /></a><figcaption>Home — tests, practice ground, open city</figcaption></figure>
+      <figure><a href="https://eavtodrom.uz" style="display:contents"><img src="assets/portfolio/ea-02-exam.jpg" alt="" /></a><figcaption>Practical exam — live penalties, mirrors, mini-map</figcaption></figure>
+      <figure><a href="https://eavtodrom.uz" style="display:contents"><img src="assets/portfolio/ea-03-city.jpg" alt="" /></a><figcaption>Open Tashkent city from OpenStreetMap</figcaption></figure>
+      <figure><a href="https://eavtodrom.uz" style="display:contents"><img src="assets/portfolio/ea-04-garage.jpg" alt="" /></a><figcaption>Garage — cars and colours from the shop</figcaption></figure>
+    </div>
+  </div>
+  <div class="foot"><span><a href="#top">Sardorbek Axadjonov · Portfolio</a> · <a href="https://www.axadjonovsardorbek.uz">axadjonovsardorbek.uz</a> · <a href="mailto:axadjonovsardorbeck@gmail.com">axadjonovsardorbeck@gmail.com</a></span><span>2 / 8</span></div>
+</section>
+
+<!-- 3 · eAvtodrom 2 -->
+<section class="page" id="p3">
+  <header class="p">
+    <div><div class="kicker">01 · eAvtodrom — theory, duels, admin</div>
+      <h2>Theory bank, duels and the admin panel</h2>
+      <div class="links"><a href="https://eavtodrom.uz">Try it on eavtodrom.uz</a></div></div>
+  </header>
+  <div class="shots" style="grid-template-columns: 1fr 1fr 50mm; grid-template-rows: 1fr 1fr; flex:1;">
+    <figure><a href="https://eavtodrom.uz" style="display:contents"><img src="assets/portfolio/ea-05-theory.jpg" alt="" /></a><figcaption>Theory test — 1,110 questions in uz / ru / en</figcaption></figure>
+    <figure><a href="https://eavtodrom.uz" style="display:contents"><img src="assets/portfolio/ea-06-duel.jpg" alt="" /></a><figcaption>Live 1-on-1 duel with matchmaking</figcaption></figure>
+    <figure class="phone" style="grid-row: span 2;"><a href="https://eavtodrom.uz" style="display:contents"><img src="assets/portfolio/ea-m-theory.jpg" alt="" /></a><figcaption>Mobile</figcaption></figure>
+    <figure style="grid-column: span 2;"><a href="https://eavtodrom.uz" style="display:contents"><img src="assets/portfolio/ea-09-admin-questions.jpg" alt="" /></a><figcaption>Admin — question bank, categories, media</figcaption></figure>
+  </div>
+  <div class="foot"><span><a href="#top">Sardorbek Axadjonov · Portfolio</a> · <a href="https://www.axadjonovsardorbek.uz">axadjonovsardorbek.uz</a> · <a href="mailto:axadjonovsardorbeck@gmail.com">axadjonovsardorbeck@gmail.com</a></span><span>3 / 8</span></div>
+</section>
+
+<!-- 4 · MedicAI -->
+<section class="page" id="p4">
+  <header class="p">
+    <div><div class="kicker">02 · Sole backend developer · AI</div>
+      <h2>MedicAI</h2>
+      <div class="role">AI clinical-case simulator for doctors — my part: the backend and all its AI features</div>
+      <div class="links"><a href="https://www.axadjonovsardorbek.uz">Demo on request</a><a href="https://t.me/axadjonovsardorbek">Ask on Telegram</a></div></div>
+    <div class="stats"><div><b>81</b><span>commits w/ Claude Code</span></div><div><b>12</b><span>AI functions</span></div></div>
+  </header>
+  <div class="body">
+    <div class="notes">
+      <ul>
+        <li><b>Backend built with Claude Code</b> — every one of 81 backend commits co-authored under repo agent rules, with a mock AI client so the whole flow runs in tests without API calls.</li>
+        <li><b>LLM patient</b> — answers the doctor's questions in character from the case scenario; voice in and out (speech-to-text, TTS).</li>
+        <li><b>AI grader</b> — every exam, lab, ECG and medication is scored in JSON mode: correct / wrong, health delta, feedback; vitals react live.</li>
+        <li><b>RAG</b> over clinical guidelines (WHO, ESC, national protocols) — embeddings in pgvector, sources managed in the admin.</li>
+        <li><b>Generation</b> — new cases, tests, flashcards and illustrations from one prompt; AI debrief with missed steps and guideline notes.</li>
+        <li><b>LLMOps</b> — prompts and model params stored in the DB and edited live; token and USD cost logged per feature and per action.</li>
+      </ul>
+      <div class="stack"><b>Claude Code</b> · Go · PostgreSQL · pgvector · Gemini (text, embeddings, TTS, image)</div>
+    </div>
+    <div class="shots" style="grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;">
+      <figure class="mock"><img src="assets/portfolio/maib-05-simulation-chat-dark.jpg" alt="" /><figcaption>Case chat — the LLM plays the patient; live monitor</figcaption></figure>
+      <figure class="mock"><img src="assets/portfolio/maib-04-live-vitals.jpg" alt="" /><figcaption>Vitals react to each action in real time</figcaption></figure>
+      <figure class="mock"><img src="assets/portfolio/maib-06-rag-sources.jpg" alt="" /><figcaption>RAG sources admin — WHO, ESC, national protocols</figcaption></figure>
+      <figure class="mock"><img src="assets/portfolio/maib-07-admin-dashboard.jpg" alt="" /><figcaption>Admin dashboard — users, sessions, AI spend</figcaption></figure>
+    </div>
+  </div>
+  <div class="foot"><span><a href="#top">Sardorbek Axadjonov · Portfolio</a> · <a href="https://www.axadjonovsardorbek.uz">axadjonovsardorbek.uz</a> · <a href="mailto:axadjonovsardorbeck@gmail.com">axadjonovsardorbeck@gmail.com</a></span><span>4 / 8</span></div>
+</section>
+
+<!-- 5 · MedicAI 2 -->
+<section class="page" id="p5">
+  <header class="p">
+    <div><div class="kicker">02 · MedicAI — app, grading and admin</div>
+      <h2>Simulation loop, AI grading and cost control</h2></div>
+  </header>
+  <div class="shots" style="grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr; flex:1;">
+    <figure class="mock"><img src="assets/portfolio/maib-01-home.jpg" alt="" /><figcaption>Home — daily practice, cases, flashcards</figcaption></figure>
+    <figure class="mock"><img src="assets/portfolio/maib-02-case-list.jpg" alt="" /><figcaption>Case sections by specialty</figcaption></figure>
+    <figure class="mock"><img src="assets/portfolio/maib-03-simulation-chat.jpg" alt="" /><figcaption>Simulation chat — light theme</figcaption></figure>
+    <figure><img style="object-position: left top" src="assets/portfolio/mai-03-actions.jpg" alt="" /><figcaption>POST /event — exam, lab, ECG, medication, each graded by AI</figcaption></figure>
+    <figure><img style="object-position: left top" src="assets/portfolio/mai-05-debrief.jpg" alt="" /><figcaption>Debrief — correct / missed steps, guideline notes</figcaption></figure>
+    <figure><img src="assets/portfolio/mai-06b-prompts.jpg" alt="" /><figcaption>Versioned prompts with token and cost totals</figcaption></figure>
+  </div>
+  <div class="foot"><span><a href="#top">Sardorbek Axadjonov · Portfolio</a> · <a href="https://www.axadjonovsardorbek.uz">axadjonovsardorbek.uz</a> · <a href="mailto:axadjonovsardorbeck@gmail.com">axadjonovsardorbeck@gmail.com</a></span><span>5 / 8</span></div>
+</section>
+
+<!-- 6 · Furasentr -->
+<section class="page wide" id="p6">
+  <header class="p">
+    <div><div class="kicker">03 · UDEVS · Backend Developer · Team Lead</div>
+      <h2>Furasentr &amp; Furasentr Autopark</h2>
+      <div class="role">Truck-parts marketplace (11 Go services) and multi-tenant fleet SaaS · led a 5-person team</div>
+      <div class="links"><a href="https://furasentr.uz">furasentr.uz</a><a href="https://play.google.com/store/apps/details?id=io.udevs.furasentr_mobile">Google Play</a></div></div>
+    <div class="stats"><div><b>10,000+</b><span>products indexed</span></div><div><b>~5 s</b><span>photo search</span></div><div><b>700 RPS</b><span>k6 load test</span></div></div>
+  </header>
+  <div class="body">
+    <div class="notes">
+      <ul>
+        <li><b>AI visual part search</b> — Gemini vision finds up to 12 parts in a buyer's photo, labels them in uz / ru / en and returns a crop each in ~5–8 s.</li>
+        <li>Only the tapped crop is embedded — one call, not twelve — and matched in pgvector against 10,000+ products in ~5 s; top 20 above a score floor, widening brand + model → brand → catalogue on a miss.</li>
+        <li>Ordering service: native Go PDF invoices, Click and Payme over JSON-RPC, Firebase fan-out, delivery and ERP sync.</li>
+        <li>Autopark: four role-based apps with per-company scoping; GPS fixes within ~50 m fold into one stop row.</li>
+        
+      </ul>
+      <div class="stack">Go · Knative · PostgreSQL · pgvector · Gemini · Redis · Firebase · k6</div>
+    </div>
+    <div class="shots" style="grid-template-columns: repeat(6, 1fr);">
+      <figure class="phone"><a href="https://furasentr.uz" style="display:contents"><img src="assets/portfolio/fura-11.jpg" alt="" /></a><figcaption>Store home</figcaption></figure>
+      <figure class="phone"><a href="https://furasentr.uz" style="display:contents"><img src="assets/portfolio/fura-18.jpg" alt="" /></a><figcaption>Photo search</figcaption></figure>
+      <figure class="phone"><a href="https://furasentr.uz" style="display:contents"><img src="assets/portfolio/fura-0.jpg" alt="" /></a><figcaption>AI matches by part</figcaption></figure>
+      <figure class="phone"><a href="https://furasentr.uz" style="display:contents"><img src="assets/portfolio/fura-13.jpg" alt="" /></a><figcaption>Truck sales</figcaption></figure>
+      <figure class="phone"><a href="https://furasentr.uz" style="display:contents"><img src="assets/portfolio/fura-14.jpg" alt="" /></a><figcaption>Autopark garage</figcaption></figure>
+      <figure class="phone"><a href="https://furasentr.uz" style="display:contents"><img src="assets/portfolio/fura-15.jpg" alt="" /></a><figcaption>Trip &amp; route</figcaption></figure>
+    </div>
+  </div>
+  <div class="foot"><span><a href="#top">Sardorbek Axadjonov · Portfolio</a> · <a href="https://www.axadjonovsardorbek.uz">axadjonovsardorbek.uz</a> · <a href="mailto:axadjonovsardorbeck@gmail.com">axadjonovsardorbeck@gmail.com</a></span><span>6 / 8</span></div>
+</section>
+
+<!-- 7 · CentralTour -->
+<section class="page" id="p7">
+  <header class="p">
+    <div><div class="kicker">04 · UDEVS · Backend Developer</div>
+      <h2><a href="https://new.centraltour.uz/en/flights">CentralTour</a></h2>
+      <div class="role">Flight &amp; hotel booking platform · new.centraltour.uz</div>
+      <div class="links"><a href="https://new.centraltour.uz/en/flights">new.centraltour.uz</a></div></div>
+    <div class="stats"><div><b>7</b><span>rule dimensions</span></div><div><b>500 RPS</b><span>k6 load test</span></div></div>
+  </header>
+  <div class="body">
+    <div class="notes">
+      <ul>
+        <li>Owned the <b>markup / commission engine</b>: rules matched across 7 dimensions, one winner per level by specificity.</li>
+        <li>Each room type gets several supplier tariffs; the engine prices every one of them for the client.</li>
+        <li>FX is frozen at quote time, so payment charges exactly what the search showed.</li>
+      </ul>
+      <div class="stack">Go · PostgreSQL · Redis · Knative</div>
+    </div>
+    <div class="shots" style="grid-template-columns: 1fr 1fr; grid-template-rows: 1.2fr 1fr;">
+      <figure style="grid-column: span 2;"><a href="https://new.centraltour.uz/en/flights" style="display:contents"><img src="assets/portfolio/ct-02-search-results.jpg" alt="" /></a><figcaption>Search — 790 Dubai hotels with client prices</figcaption></figure>
+      <figure><a href="https://new.centraltour.uz/en/flights" style="display:contents"><img src="assets/portfolio/ct-03-hotel-page.jpg" alt="" /></a><figcaption>Hotel page — "from" price after markup</figcaption></figure>
+      <figure><a href="https://new.centraltour.uz/en/flights" style="display:contents"><img src="assets/portfolio/ct-04-hotel-rooms.jpg" alt="" /></a><figcaption>One room, five tariffs — each priced by the engine</figcaption></figure>
+    </div>
+  </div>
+  <div class="foot"><span><a href="#top">Sardorbek Axadjonov · Portfolio</a> · <a href="https://www.axadjonovsardorbek.uz">axadjonovsardorbek.uz</a> · <a href="mailto:axadjonovsardorbeck@gmail.com">axadjonovsardorbeck@gmail.com</a></span><span>7 / 8</span></div>
+</section>
+
+<!-- 8 · iMed -->
+<section class="page wide" id="p8">
+  <header class="p">
+    <div><div class="kicker">05 · Cody Soft · Golang Developer · sole backend</div>
+      <h2><a href="https://imedteam.uz">iMed</a></h2>
+      <div class="role">Online learning for medical students — web admin and mobile · imedteam.uz</div>
+      <div class="links"><a href="https://imedteam.uz">imedteam.uz</a><a href="https://apps.apple.com/uz/app/imed-team/id6745555493">App Store</a></div></div>
+    <div class="stats"><div><b>10,000+</b><span>users</span></div><div><b>3,600+</b><span>paid orders</span></div><div><b>630M+</b><span>UZS</span></div></div>
+  </header>
+  <div class="body">
+    <div class="notes">
+      <ul>
+        <li>Sole backend for web-admin and mobile REST APIs: phone-OTP + JWT, Casbin RBAC, Firebase push, a Telegram ops bot.</li>
+        <li>YouTube → S3 video pipeline (yt-dlp with a PO-token sidecar) served via CDN.</li>
+        <li>Click Merchant API: MD5-signed, row-locked idempotent handlers (SELECT … FOR UPDATE) — retried callbacks never double-charge; RESERVED → PAID / CANCELLED / EXPIRED.</li>
+        <li><b>Reviewed Claude Code output</b> on paid access and caught two bugs: premium opened subject content (subject → course → module → lesson → materials) without a purchase check, and repeated taps on a payment option created a new transaction each time — fixed both, making transaction creation idempotent.</li>
+      </ul>
+      <div class="stack">Go · PostgreSQL · Casbin · Firebase · S3 · Click</div>
+    </div>
+    <div class="shots" style="grid-template-columns: repeat(4, 1fr);">
+      <figure class="phone"><a href="https://imedteam.uz" style="display:contents"><img src="assets/portfolio/imed-2.jpg" alt="" style="object-view-box: inset(11% 0 0 0)" /></a><figcaption>Home — subjects, free courses</figcaption></figure>
+      <figure class="phone"><a href="https://imedteam.uz" style="display:contents"><img src="assets/portfolio/imed-9.jpg" alt="" /></a><figcaption>Subject catalogue</figcaption></figure>
+      <figure class="phone"><a href="https://imedteam.uz" style="display:contents"><img src="assets/portfolio/imed-7.jpg" alt="" /></a><figcaption>Course — lessons, tests</figcaption></figure>
+      <figure class="phone"><a href="https://imedteam.uz" style="display:contents"><img src="assets/portfolio/imed-8.jpg" alt="" /></a><figcaption>Checkout via Click</figcaption></figure>
+    </div>
+  </div>
+  <div class="foot"><span><a href="#top">Sardorbek Axadjonov · Portfolio</a> · <a href="https://www.axadjonovsardorbek.uz">axadjonovsardorbek.uz</a> · <a href="mailto:axadjonovsardorbeck@gmail.com">axadjonovsardorbeck@gmail.com</a></span><span>8 / 8</span></div>
+</section>
+</body>
+</html>

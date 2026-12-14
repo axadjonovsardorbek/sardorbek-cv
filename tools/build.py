@@ -98,7 +98,7 @@ def json_ld(code, url, strings):
             "url": url,
             "name": t("Sardorbek Axadjonov — Backend & AI Engineer"),
             "description": t(
-                "Backend & AI engineer with 2+ years of Go in production — AI features in Go systems: multimodal visual search with Gemini vision, embeddings and pgvector, and whole products shipped solo with Claude Code."
+                "Backend & AI engineer who ships whole products solo with Claude Code, with 2+ years of Go in production — AI features in Go systems: multimodal visual search with Gemini vision, embeddings and pgvector."
             ),
             "isPartOf": {"@id": website_id},
             "about": {"@id": person_id},
@@ -151,7 +151,7 @@ def json_ld(code, url, strings):
             "familyName": "Axadjonov",
             "jobTitle": t("Backend & AI Engineer"),
             "description": t(
-                "Backend & AI engineer building AI features into Go systems: multimodal visual search with Gemini vision, embeddings and pgvector, and whole products shipped solo with Claude Code."
+                "Backend & AI engineer who ships whole products solo with Claude Code and builds AI features into Go systems: multimodal visual search with Gemini vision, embeddings and pgvector."
             ),
             "url": SITE + "/",
             "mainEntityOfPage": {"@id": page_id},
