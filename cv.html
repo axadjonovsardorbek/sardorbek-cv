@@ -124,6 +124,8 @@
   header .meta .sep { color: var(--ink-3); margin: 0 5px; }
 
   .org a, ul.b a, .blk a { color: inherit; text-decoration: underline; text-decoration-thickness: 0.5pt; text-underline-offset: 1.5pt; }
+  .cert { display: flex; align-items: center; gap: 8pt; }
+  .cert img { width: 62pt; border-radius: 3pt; display: block; }
   .badge { display: block; margin-top: 6pt; }
   .badge img { width: 55%; border-radius: 4pt; display: block; }
   .summary {
@@ -300,15 +302,13 @@
       <section>
         <h2>Certification</h2>
         <div class="blk">
-          <strong>Claude 101</strong><br />
-          <span class="muted">Claude Academy (Anthropic) · Dec 2026</span>
-          <a class="badge" href="https://academy.claude.com/verify/7287a0be9da28c5e4bc4a6df56492afd"><img src="assets/claude-101-badge.png" alt="Claude 101 course completion badge, Claude Academy, December 2026" /></a>
+          <div class="cert"><a href="https://academy.claude.com/verify/7287a0be9da28c5e4bc4a6df56492afd"><img src="assets/claude-101-badge.png" alt="Claude 101 badge" /></a><div><a href="https://academy.claude.com/verify/7287a0be9da28c5e4bc4a6df56492afd"><strong>Claude 101</strong></a><br /><span class="muted">Claude Academy (Anthropic) · Dec 2026</span></div></div>
         </div>
       </section>
 
       <section>
         <h2>Spoken Languages</h2>
-        <div class="blk"><span class="muted">Uzbek (native) · Russian (B2) · English (B1)</span></div>
+        <div class="blk"><span class="muted">Uzbek (native) · Russian (B2) · English (B2)</span></div>
       </section>
     </aside>
 
